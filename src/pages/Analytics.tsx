@@ -14,6 +14,7 @@ import { useAuth } from '../lib/auth'
 import { type Exercise } from '../lib/types'
 
 interface ExerciseWithWorkout extends Exercise {
+  created_at?: string
   workouts: { date: string; muscle_group: string | null }
 }
 
@@ -80,7 +81,7 @@ export default function Analytics() {
   const strengthData = useMemo(() => {
     const byDate: Record<string, Record<string, number>> = {}
     exercises.forEach((e) => {
-      const d = new Date(e.workouts?.date || e.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+      const d = new Date(e.workouts?.date || e.created_at || Date.now()).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
       if (!byDate[d]) byDate[d] = {}
       if (e.weight_kg > 0) byDate[d][e.name] = Number(e.weight_kg)
     })
