@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef, useCallback } from 'react'
+import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Upload, Camera, Trash2, X, Image as ImageIcon, Calendar, RefreshCw, Loader2 } from 'lucide-react'
+import { Upload, Camera, Trash2, X, Image as ImageIcon, Calendar, RefreshCw, Loader2, Sparkles, ArrowUpRight, Cpu } from 'lucide-react'
 import { supabase, uploadProgressPhoto } from '../lib/supabase'
 import { useAuth } from '../lib/auth'
 import { useToast } from '../lib/toast'
@@ -141,7 +142,14 @@ export default function ProgressPhotos() {
           <h1 className="font-display text-2xl sm:text-3xl font-bold text-white">Progress Photos</h1>
           <p className="text-slate-400 text-sm mt-1">Document your visual transformation over time.</p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            to="/app/ai-analysis"
+            className="btn-outline text-sm py-2.5 flex items-center gap-2 border-brand-400/40 text-brand-300 hover:bg-brand-400/10 transition"
+          >
+            <Sparkles className="w-4 h-4 text-brand-400" />
+            <span>AI Muscle Scan</span>
+          </Link>
           <button onClick={() => fileRef.current?.click()} disabled={uploading} className="btn-primary text-sm py-2.5">
             {uploading ? 'Uploading...' : <><Upload className="w-4 h-4" /> Upload</>}
           </button>
@@ -183,12 +191,34 @@ export default function ProgressPhotos() {
               <div className="aspect-[3/4] overflow-hidden bg-ink-800 relative">
                 <img src={p.photo_url} alt="Progress" className="w-full h-full object-cover" loading="lazy" />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink-950/80 to-transparent opacity-0 group-hover:opacity-100 transition" />
+                
+                {/* Instant AI Scan button */}
+                <Link
+                  to="/app/ai-analysis"
+                  state={{ photoUrl: p.photo_url }}
+                  className="absolute top-2 left-2 px-2.5 py-1 rounded-lg bg-ink-950/80 backdrop-blur-md text-brand-300 border border-brand-400/40 text-xs font-semibold flex items-center gap-1.5 opacity-90 group-hover:opacity-100 hover:bg-brand-400 hover:text-ink-950 transition shadow-md"
+                  title="Run Computer Vision Muscle Scan on this photo"
+                >
+                  <Sparkles className="w-3 h-3" />
+                  <span>Scan AI</span>
+                </Link>
+
                 <button onClick={() => deletePhoto(p.id, p.photo_url)} className="absolute top-2 right-2 w-8 h-8 rounded-lg bg-ink-950/60 grid place-items-center text-slate-300 hover:text-rose-400 opacity-0 group-hover:opacity-100 transition">
                   <Trash2 className="w-4 h-4" />
                 </button>
               </div>
-              <div className="p-3">
-                <div className="text-xs text-slate-400 flex items-center gap-1"><Calendar className="w-3 h-3" /> {new Date(p.taken_at).toLocaleDateString()}</div>
+              <div className="p-3 flex items-center justify-between">
+                <div className="text-xs text-slate-400 flex items-center gap-1">
+                  <Calendar className="w-3 h-3" /> {new Date(p.taken_at).toLocaleDateString()}
+                </div>
+                <Link
+                  to="/app/ai-analysis"
+                  state={{ photoUrl: p.photo_url }}
+                  className="text-xs text-brand-400 hover:text-brand-300 font-medium flex items-center gap-0.5 group/link"
+                >
+                  <span>Analyze</span>
+                  <ArrowUpRight className="w-3 h-3 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 transition" />
+                </Link>
               </div>
             </motion.div>
           ))}
@@ -277,6 +307,27 @@ function CompareView({ photos, compare, setCompare, sliderPos, setSliderPos }: {
           </div>
           <div className="absolute top-3 left-3 chip bg-ink-950/60 text-white">Before</div>
           <div className="absolute top-3 right-3 chip bg-ink-950/60 text-white">After</div>
+        </div>
+      </div>
+
+      {/* Compare AI scan actions */}
+      <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <span className="text-xs text-slate-400">Drag slider horizontally to compare physique change</span>
+        <div className="flex items-center gap-2">
+          <Link
+            to="/app/ai-analysis"
+            state={{ photoUrl: compare.before.photo_url }}
+            className="text-xs text-slate-300 hover:text-brand-300 flex items-center gap-1 glass px-3 py-1.5 rounded-lg border border-white/10 transition"
+          >
+            <Sparkles className="w-3 h-3 text-brand-400" /> Analyze Before
+          </Link>
+          <Link
+            to="/app/ai-analysis"
+            state={{ photoUrl: compare.after.photo_url }}
+            className="text-xs hover:text-white flex items-center gap-1 glass px-3 py-1.5 rounded-lg border border-brand-400/40 text-brand-300 hover:bg-brand-400/10 transition font-medium"
+          >
+            <Sparkles className="w-3 h-3 text-brand-400" /> Analyze After
+          </Link>
         </div>
       </div>
     </div>

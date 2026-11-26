@@ -1,14 +1,15 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { NavLink, Outlet, useNavigate, Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   LayoutDashboard, Dumbbell, Camera, BarChart3, Bot, User, Settings,
-  LogOut, Menu, X, Flame,
+  LogOut, Menu, X, Flame, Sparkles,
 } from 'lucide-react'
 import { useAuth } from '../lib/auth'
 
 const nav = [
   { to: '/app', label: 'Dashboard', icon: LayoutDashboard, end: true },
+  { to: '/app/ai-coach', label: 'Live AI Coach', icon: Sparkles },
   { to: '/app/planner', label: 'Workout Planner', icon: Dumbbell },
   { to: '/app/photos', label: 'Progress Photos', icon: Camera },
   { to: '/app/analytics', label: 'Analytics', icon: BarChart3 },
@@ -21,6 +22,12 @@ export default function DashboardLayout() {
   const { profile, signOut } = useAuth()
   const nav2 = useNavigate()
   const [open, setOpen] = useState(false)
+  const [avatarError, setAvatarError] = useState(false)
+
+  // Reset avatar error when profile avatar changes
+  useEffect(() => {
+    setAvatarError(false)
+  }, [profile?.avatar_url])
 
   async function handleSignOut() {
     await signOut()
@@ -52,9 +59,18 @@ export default function DashboardLayout() {
         ))}
       </div>
       <div className="glass rounded-xl p-3 mt-4">
-        <div className="flex items-center gap-2 text-sm">
-          <div className="w-9 h-9 rounded-full bg-gradient-to-br from-brand-400 to-accent-400 grid place-items-center text-ink-950 font-bold text-sm">
-            {(profile?.full_name || profile?.email || 'U').charAt(0).toUpperCase()}
+        <div className="flex items-center gap-2.5 text-sm">
+          <div className="w-9 h-9 rounded-full overflow-hidden bg-gradient-to-br from-brand-400 to-accent-400 grid place-items-center text-ink-950 font-bold text-sm shrink-0 border border-white/10">
+            {profile?.avatar_url && !avatarError ? (
+              <img
+                src={profile.avatar_url}
+                alt="Profile"
+                className="w-full h-full object-cover"
+                onError={() => setAvatarError(true)}
+              />
+            ) : (
+              (profile?.full_name || profile?.email || 'U').charAt(0).toUpperCase()
+            )}
           </div>
           <div className="min-w-0 flex-1">
             <div className="text-white text-sm font-medium truncate">{profile?.full_name || 'Athlete'}</div>
@@ -104,8 +120,21 @@ export default function DashboardLayout() {
             <span className="w-7 h-7 rounded-lg bg-brand-400 text-ink-950 grid place-items-center"><Dumbbell className="w-4 h-4" /></span>
             ForgeFit
           </Link>
-          <div className="flex items-center gap-1 text-brand-300 text-sm font-medium">
-            <Flame className="w-4 h-4" /> {profile?.streak ?? 0}
+          <div className="flex items-center gap-3">
+            <div className="flex items-center gap-1 text-brand-300 text-sm font-medium">
+              <Flame className="w-4 h-4" /> {profile?.streak ?? 0}
+            </div>
+            <Link
+              to="/app/profile"
+              className="w-7 h-7 rounded-full overflow-hidden bg-gradient-to-br from-brand-400 to-accent-400 grid place-items-center text-ink-950 font-bold text-xs shrink-0 border border-white/10"
+              title="Go to Profile"
+            >
+              {profile?.avatar_url && !avatarError ? (
+                <img src={profile.avatar_url} alt="" className="w-full h-full object-cover" onError={() => setAvatarError(true)} />
+              ) : (
+                (profile?.full_name || profile?.email || 'U').charAt(0).toUpperCase()
+              )}
+            </Link>
           </div>
         </header>
 

@@ -1,7 +1,7 @@
 import { useEffect, useState, useCallback } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Flame, Dumbbell, TrendingUp, Calendar, Plus, Check, Trophy } from 'lucide-react'
+import { Flame, Dumbbell, TrendingUp, Calendar, Plus, Check, Trophy, Sparkles, ArrowRight } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../lib/auth'
 import { useToast } from '../lib/toast'
@@ -120,6 +120,47 @@ export default function DashboardHome() {
         <StatCard icon={Dumbbell} label="This Week" value={`${weekData.filter((d) => d.done > 0).length}/7`} color="text-accent-400" />
         <StatCard icon={TrendingUp} label="Exercises Done" value={`${completedCount}`} color="text-gold-400" />
         <StatCard icon={Trophy} label="Achievements" value={`${achievements.length}`} color="text-brand-300" />
+      </div>
+
+      {/* Quick Launch AI Features */}
+      <div className="grid sm:grid-cols-2 gap-4">
+        <Link
+          to="/app/ai-analysis"
+          className="card p-4 bg-gradient-to-r from-ink-900 via-ink-900 to-brand-950/40 border-brand-400/20 hover:border-brand-400/50 transition group flex items-center justify-between"
+        >
+          <div className="flex items-center gap-3.5">
+            <div className="w-10 h-10 rounded-xl bg-brand-400/15 border border-brand-400/30 grid place-items-center text-brand-300">
+              <Sparkles className="w-5 h-5 text-brand-400" />
+            </div>
+            <div>
+              <div className="text-sm font-bold text-white group-hover:text-brand-300 transition flex items-center gap-1.5">
+                AI Muscle & Physique Scanner
+                <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-brand-400/20 text-brand-300 font-mono font-bold">ML CV</span>
+              </div>
+              <p className="text-xs text-slate-400 mt-0.5">Scan Biceps, Chest, Abs, Back & Legs from photos</p>
+            </div>
+          </div>
+          <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-brand-300 group-hover:translate-x-1 transition shrink-0 ml-2" />
+        </Link>
+
+        <Link
+          to="/app/ai-coach"
+          className="card p-4 bg-gradient-to-r from-ink-900 via-ink-900 to-accent-950/40 border-accent-400/20 hover:border-accent-400/50 transition group flex items-center justify-between"
+        >
+          <div className="flex items-center gap-3.5">
+            <div className="w-10 h-10 rounded-xl bg-accent-400/15 border border-accent-400/30 grid place-items-center text-accent-300">
+              <Dumbbell className="w-5 h-5 text-accent-400" />
+            </div>
+            <div>
+              <div className="text-sm font-bold text-white group-hover:text-accent-300 transition flex items-center gap-1.5">
+                Live AI Rep & Form Coach
+                <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-accent-400/20 text-accent-300 font-mono font-bold">WEBCAM</span>
+              </div>
+              <p className="text-xs text-slate-400 mt-0.5">Real-time joint angles & voice rep count</p>
+            </div>
+          </div>
+          <ArrowRight className="w-4 h-4 text-slate-500 group-hover:text-accent-300 group-hover:translate-x-1 transition shrink-0 ml-2" />
+        </Link>
       </div>
 
       <div className="grid lg:grid-cols-3 gap-6">

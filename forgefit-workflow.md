@@ -34,7 +34,14 @@ ForgeFit is a modern, responsive web application designed to help users track th
 * **Photo Journal:** Users can upload progress photos along with their current weight and notes. These are displayed in a visual timeline.
 * **Analytics Dashboard:** A dedicated analytics page plots the user's weight changes and workout completion rates on interactive charts over time.
 
-## 7. AI Analysis (Prototype Mode)
+## 7. Live AI Workout Coach (Computer Vision)
+* **Real-Time Skeleton Tracking:** Uses Google MediaPipe Pose Detection to track 33 skeletal body landmarks directly inside the user's browser via webcam (100% private, zero server cost).
+* **Automated Rep Counting:** Biomechanical angle detection calculates joint flexion/extension to automatically count completed repetitions for Squats, Push-Ups, Bicep Curls, and Jumping Jacks.
+* **Audio Voice Coach:** Real-time speech synthesis counts reps out loud ("One!", "Two!") so lifters can focus on their form without staring at the screen.
+* **Biomechanical Form Feedback:** Real-time feedback bar alerts athletes to go deeper on squats, keep elbows tucked, or lock out at the top.
+* **Set Logging:** Completed sets can be logged directly into the user's workout history and daily streak.
+
+## 8. AI Analysis (Prototype Mode)
 * **Feedback:** An integrated AI analysis tool reads the user's workout data and provides personalized recommendations (e.g., suggesting more volume for lagging body parts or advising on recovery).
 * *Note: This feature is currently operating in a prototype/mock mode for demonstration purposes.*
 
